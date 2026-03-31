@@ -13,6 +13,10 @@ exports.getBudgetCopilot = async (req, res) => {
             User.findById(userId).lean(),
         ]);
 
+        if (!user) {
+            console.warn('getBudgetCopilot warning: user not found for id', userId);
+        }
+
         const monthlyIncome = incomes.reduce((sum, item) => sum + Number(item.amount || 0), 0);
         const monthlyExpense = expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
 
@@ -51,8 +55,11 @@ exports.getBudgetCopilot = async (req, res) => {
                     'Reduce top spending category by 10% this month.',
                     'Set a weekly cap for discretionary spending.',
                 ],
+            message: aiAdvice?.message || 'Here is what your budget looks like and next steps to stay on track.',
+            followUps: aiAdvice?.followUps || ['How can I save 10% more this month?', 'Help me plan for an emergency fund', 'Should I lower subscription expenses?'],
         });
     } catch (error) {
-        return res.status(500).json({ message: 'Server Error' });
+        console.error('getBudgetCopilot error:', error);
+        return res.status(500).json({ message: 'Server Error', detail: error.message });
     }
 };
