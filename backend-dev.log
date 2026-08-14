@@ -1,0 +1,14 @@
+
+> backend@1.0.0 start
+> node app.js
+
+listening to port: 5000
+ML service ready: true
+Database Connected Successfully
+[ml-service] calling http://127.0.0.1:5002/forecast-budget
+[getBudgetCopilot] userId=69c439672247e64b86049f83 latestMonth=2026-07 monthlyIncome=60000 monthlyExpense=65500 fallbackSafeToSpend=-5500 aiSafeToSpend=-31220 isML=true
+[ml-service] calling http://127.0.0.1:5002/forecast-budget
+[getBudgetCopilot] userId=69c439672247e64b86049f83 latestMonth=2026-07 monthlyIncome=60000 monthlyExpense=65500 fallbackSafeToSpend=-5500 aiSafeToSpend=-31220 isML=true
+[ml-service] calling http://127.0.0.1:5002/chat-advice-v2
+[ml-service] calling http://127.0.0.1:5002/chat-advice-v2
+[ml-service] calling http://127.0.0.1:5002/chat-advice-v2

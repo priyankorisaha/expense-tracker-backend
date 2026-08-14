@@ -17,7 +17,7 @@ const UserSchema = new mongoose.Schema(
         },
         passwordHash: {
             type: String,
-            required: true,
+            default: null,
         },
         currency: {
             type: String,
@@ -29,6 +29,8 @@ const UserSchema = new mongoose.Schema(
             default: 'UTC',
             trim: true,
         },
+        passwordResetTokenHash: { type: String, default: null },
+        passwordResetExpiresAt: { type: Date, default: null },
     },
     { timestamps: true }
 );
